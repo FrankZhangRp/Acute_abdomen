@@ -1,0 +1,18 @@
+data:
+  test_dataset: data/test.csv
+  batch_size: 16
+  num_workers: 2
+crops:
+  global_crops_size: 518
+model:
+  n_last_blocks_list: [1, 4]
+  num_classes: 11
+  mean_slice_feature: false
+  mst_type: concate
+  use_n_blocks: 4
+  use_avgpool: true
+  num_decoder_layers: 3
+  trans_nhead: 16
+  trans_dim_feedforward_ratio: 4
+  ckpt_path: ""
+trainer: EvalTrans25D_Trainer

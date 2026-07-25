@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the archived release."
+title: "AbdomenNet: code and pretrained backbone for acute abdomen diagnosis, stratification and triage on non-contrast computed tomography"
+type: software
+version: 1.0.0
+date-released: 2026-07-25
+license: Apache-2.0
+authors:
+  - given-names: Ruipeng
+    family-names: Zhang
+    affiliation: "Department of Diagnostic and Interventional Radiology, Shanghai Sixth People's Hospital Affiliated to Shanghai Jiao Tong University School of Medicine; Faculty of Medical Imaging Technology, College of Health Science and Technology, Shanghai Jiao Tong University School of Medicine"
+repository-code: "https://github.com/FrankZhangRp/Acute_abdomen"
+abstract: "Source code, statistical-analysis utilities, and the self-supervised pretrained backbone checkpoint documentation associated with AbdomenNet."
+keywords:
+  - medical imaging
+  - computed tomography
+  - acute abdomen
+  - foundation model
+  - radiology
