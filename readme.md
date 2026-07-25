@@ -1,10 +1,10 @@
-# A foundation model for acute abdomen diagnosis, stratification and triage on non-contrast computed tomography
+# A foundation model for acute abdomen diagnosis stratification and triage on noncontrast computed tomography
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-green.svg)](./LICENSE)
 [![Python 3.10](https://img.shields.io/badge/Python-3.10-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](https://pytorch.org/)
 
-This is the official repository for the paper “A foundation model for acute abdomen diagnosis, stratification and triage on non-contrast computed tomography.”
+This is the official repository for the paper “A foundation model for acute abdomen diagnosis stratification and triage on noncontrast computed tomography.”
 
 The repo contains:
 
