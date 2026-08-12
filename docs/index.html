@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AbdomenNet | Nature Communications</title>
+    <meta name="description" content="AbdomenNet: a foundation model for acute abdomen diagnosis stratification and triage on noncontrast computed tomography.">
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #182022;
+        --muted: #5b676b;
+        --line: #dce4e4;
+        --soft: #f5f8f7;
+        --teal: #0f766e;
+        --teal-dark: #0b4f4a;
+        --amber: #c9861a;
+        --amber-soft: #fff4df;
+        --panel: #ffffff;
+        --shadow: 0 20px 50px rgba(17, 33, 35, 0.09);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.55;
+      }
+
+      a {
+        color: var(--teal);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid rgba(220, 228, 228, 0.88);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+      }
+
+      .nav {
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--ink);
+        font-weight: 780;
+        letter-spacing: 0;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--teal-dark);
+        background: var(--soft);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .nav-links a {
+        color: var(--muted);
+      }
+
+      .nav-links .primary {
+        padding: 9px 13px;
+        border-radius: 8px;
+        background: var(--teal);
+        color: white;
+        font-weight: 700;
+      }
+
+      .nav-links .primary:hover {
+        text-decoration: none;
+        background: var(--teal-dark);
+      }
+
+      .hero {
+        padding: 76px 0 44px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(420px, 1.08fr);
+        gap: 52px;
+        align-items: center;
+      }
+
+      .hero-grid > *,
+      .section-head > *,
+      .method-grid > *,
+      .release-grid > *,
+      .preprocess > *,
+      .stats-grid > *,
+      .citation > * {
+        min-width: 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(42px, 7vw, 86px);
+        line-height: 0.95;
+        letter-spacing: 0;
+        max-width: 820px;
+      }
+
+      .subtitle {
+        margin: 26px 0 0;
+        max-width: 720px;
+        color: var(--muted);
+        font-size: 19px;
+      }
+
+      .author-summary {
+        margin-top: 20px;
+        max-width: 760px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .author-list {
+        margin: 0;
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 720;
+      }
+
+      .affiliation-list {
+        margin: 12px 0 0;
+        padding-left: 20px;
+      }
+
+      .affiliation-list li {
+        margin: 4px 0;
+      }
+
+      .note-line {
+        margin: 8px 0 0;
+      }
+
+      .meta-row {
+        margin-top: 30px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .meta-item {
+        min-height: 82px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      .meta-label {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .meta-value {
+        display: block;
+        margin-top: 7px;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .actions {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 750;
+        background: white;
+      }
+
+      .button:hover {
+        text-decoration: none;
+        border-color: var(--teal);
+      }
+
+      .button.solid {
+        border-color: var(--teal);
+        background: var(--teal);
+        color: white;
+      }
+
+      .hero-figure {
+        margin: 0;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-figure svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .figure-caption {
+        padding: 11px 4px 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      section {
+        padding: 74px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 0.72fr) minmax(280px, 0.28fr);
+        gap: 36px;
+        align-items: end;
+        margin-bottom: 30px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 46px);
+        line-height: 1.06;
+        letter-spacing: 0;
+      }
+
+      .section-copy {
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .method-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .step {
+        min-height: 190px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      .step-number {
+        color: var(--amber);
+        font-weight: 850;
+        font-size: 13px;
+      }
+
+      .step h3 {
+        margin: 18px 0 9px;
+        font-size: 18px;
+        line-height: 1.18;
+      }
+
+      .step p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .band {
+        background: var(--soft);
+      }
+
+      .release-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .release-list {
+        margin: 0;
+        padding: 22px 24px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+      }
+
+      .release-list h3 {
+        margin: 0 0 14px;
+        font-size: 18px;
+      }
+
+      .release-list ul {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+      }
+
+      .release-list li + li {
+        margin-top: 8px;
+      }
+
+      .preprocess {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(320px, 1.08fr);
+        gap: 36px;
+        align-items: start;
+      }
+
+      .spec-table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+      }
+
+      .spec-table th,
+      .spec-table td {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        font-size: 14px;
+      }
+
+      .spec-table td,
+      .spec-table th {
+        overflow-wrap: anywhere;
+      }
+
+      .spec-table tr:last-child th,
+      .spec-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .spec-table th {
+        width: 38%;
+        color: var(--muted);
+        font-weight: 700;
+        background: #fbfcfc;
+      }
+
+      code,
+      pre {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+
+      pre {
+        max-width: 100%;
+        margin: 0;
+        padding: 18px;
+        overflow: auto;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: #101719;
+        color: #e8f3f1;
+        font-size: 13px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .stat-card {
+        padding: 20px 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+      }
+
+      .stat-value {
+        display: block;
+        font-size: 30px;
+        font-weight: 800;
+        color: var(--teal-dark);
+        line-height: 1.1;
+      }
+
+      .stat-label {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .citation {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(260px, 0.36fr);
+        gap: 20px;
+        align-items: stretch;
+      }
+
+      .citation h2 {
+        margin-bottom: 18px;
+      }
+
+      .doi-panel {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--amber-soft);
+      }
+
+      .doi-panel h3 {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+
+      .doi-panel p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .doi-panel p + p {
+        margin-top: 10px;
+      }
+
+      footer {
+        padding: 34px 0;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 880px) {
+        .nav {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 16px 0;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+        }
+
+        .hero {
+          padding-top: 50px;
+        }
+
+        .hero-grid,
+        .section-head,
+        .preprocess,
+        .citation {
+          grid-template-columns: 1fr;
+        }
+
+        .method-grid,
+        .release-grid,
+        .stats-grid,
+        .meta-row {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-figure {
+          order: -1;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .shell {
+          width: min(100% - 28px, 1120px);
+        }
+
+        h1 {
+          font-size: 44px;
+        }
+
+        .subtitle {
+          font-size: 16px;
+        }
+
+        section {
+          padding: 54px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span>AbdomenNet</span>
+        </a>
+        <nav class="nav-links" aria-label="Project links">
+          <a href="https://doi.org/10.1038/s41467-026-76634-w">Paper</a>
+          <a href="https://github.com/FrankZhangRp/Acute_abdomen">Code</a>
+          <a href="https://huggingface.co/frankzhang/AbdomenNet">Model</a>
+          <a href="#citation">Citation</a>
+          <a class="primary" href="https://doi.org/10.1038/s41467-026-76634-w">DOI</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="top" class="hero" aria-labelledby="hero-title">
+        <div class="shell hero-grid">
+          <div>
+            <h1 id="hero-title">AbdomenNet</h1>
+            <p class="subtitle">A foundation model for acute abdomen diagnosis stratification and triage on noncontrast computed tomography &mdash; detecting 11 conditions and three risk-stratification subtasks to support radiologist-in-the-loop emergency workflows.</p>
+            <div class="author-summary" aria-label="Authors and affiliations">
+              <p class="author-list">Chao Zhu<sup>1,2,*</sup>, Ruipeng Zhang<sup>1,2,*</sup>, Xinyu Song<sup>1,2</sup>, Kai Shang<sup>1,2</sup>, Yu Lu<sup>3</sup>, Wenjuan Wu<sup>4</sup>, Jian Ma<sup>5</sup>, Yixiao Tang<sup>1,2</sup>, Zhongzheng Cao<sup>1,2</sup>, Li Shen<sup>6</sup>, Jianyong Wei<sup>6</sup>, Lisong Dai<sup>7</sup>, Ping Wang<sup>1,2</sup>, Dan Wang<sup>1,2</sup>, Xiaoer Wei<sup>1,2</sup>, Qing Lu<sup>5,#</sup>, Lei Zhang<sup>4,#</sup>, Tianle Wang<sup>3,#</sup>, Yuehua Li<sup>1,2,#</sup></p>
+              <ol class="affiliation-list">
+                <li>Institute of Diagnostic and Interventional Radiology, Shanghai Sixth People's Hospital Affiliated to Shanghai Jiao Tong University School of Medicine, Shanghai, China</li>
+                <li>Faculty of Medical Imaging Technology, College of Health Science and Technology, Shanghai Jiao Tong University School of Medicine, Shanghai, China</li>
+                <li>Department of Radiology, Southeast University Affiliated Nantong First People's Hospital, Nantong, China</li>
+                <li>Department of Radiology, Wuxi No.2 People's Hospital, Jiangnan University Medical Center, Wuxi, China</li>
+                <li>Department of Radiology, Shanghai East Hospital, Tongji University, Shanghai, China</li>
+                <li>Clinical Research Center, Shanghai Sixth People's Hospital Affiliated to Shanghai Jiao Tong University School of Medicine, Shanghai, China</li>
+                <li>Department of Radiology, Renmin Hospital of Wuhan University, Wuhan, China</li>
+              </ol>
+              <p class="note-line"><sup>*</sup>These authors contributed equally: Chao Zhu, Ruipeng Zhang</p>
+              <p class="note-line"><sup>#</sup>Correspondence to Qing Lu, Lei Zhang, Tianle Wang, or Yuehua Li &mdash; see the published article for corresponding-author contact details.</p>
+            </div>
+            <div class="meta-row" aria-label="Publication metadata">
+              <div class="meta-item">
+                <span class="meta-label">Journal</span>
+                <span class="meta-value">Nature Communications</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">DOI</span>
+                <span class="meta-value">10.1038/s41467-026-76634-w</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Model</span>
+                <span class="meta-value">AbdomenNet backbone on Hugging Face</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Input focus</span>
+                <span class="meta-value">Non-contrast CT, WL 40 / WW 350</span>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="button solid" href="https://github.com/FrankZhangRp/Acute_abdomen">Open GitHub</a>
+              <a class="button" href="https://huggingface.co/frankzhang/AbdomenNet">Download AbdomenNet</a>
+              <a class="button" href="#preprocessing">Preprocessing</a>
+            </div>
+          </div>
+          <figure class="hero-figure">
+            <svg viewBox="0 0 520 360" role="img" aria-labelledby="pipeline-title pipeline-desc">
+              <title id="pipeline-title">AbdomenNet pipeline overview</title>
+              <desc id="pipeline-desc">Non-contrast CT input flows through self-supervised pretraining, a 2.5D fine-tuning decoder, and out to eleven diagnostic conditions and three risk-stratification tasks for radiologist-in-the-loop triage.</desc>
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"></path>
+                </marker>
+              </defs>
+              <rect x="20" y="24" width="140" height="64" rx="8" fill="#f5f8f7" stroke="#dce4e4"></rect>
+              <text x="90" y="50" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#182022">Non-contrast CT</text>
+              <text x="90" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5b676b">Soft-tissue window</text>
+
+              <line x1="160" y1="56" x2="196" y2="56" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)"></line>
+
+              <rect x="196" y="24" width="140" height="64" rx="8" fill="#f5f8f7" stroke="#dce4e4"></rect>
+              <text x="266" y="50" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#182022">Self-supervised</text>
+              <text x="266" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5b676b">DINOv2-style ViT backbone</text>
+
+              <line x1="336" y1="56" x2="372" y2="56" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)"></line>
+
+              <rect x="372" y="24" width="128" height="64" rx="8" fill="#f5f8f7" stroke="#dce4e4"></rect>
+              <text x="436" y="50" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#182022">2.5D fine-tune</text>
+              <text x="436" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5b676b">Transformer decoder</text>
+
+              <line x1="436" y1="88" x2="436" y2="122" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)"></line>
+              <line x1="266" y1="88" x2="266" y2="122" stroke="#dce4e4" stroke-width="1.5" stroke-dasharray="3 3"></line>
+              <line x1="266" y1="122" x2="436" y2="122" stroke="#dce4e4" stroke-width="1.5" stroke-dasharray="3 3"></line>
+
+              <rect x="20" y="140" width="480" height="86" rx="8" fill="#fff4df" stroke="#e9d2a5"></rect>
+              <text x="260" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#182022">11 acute abdominal conditions</text>
+              <text x="260" y="184" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5b676b">appendicitis · cholecystitis · pancreatitis · bowel obstruction · perforation ...</text>
+              <text x="260" y="206" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#182022">+ 3 risk-stratification subtasks</text>
+
+              <line x1="260" y1="226" x2="260" y2="260" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)"></line>
+
+              <rect x="60" y="260" width="400" height="76" rx="8" fill="#f5f8f7" stroke="#dce4e4"></rect>
+              <text x="260" y="290" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#182022">Radiologist-in-the-loop triage</text>
+              <text x="260" y="310" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5b676b">Faster reads · earlier flagging of emergent cases</text>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <section id="method">
+        <div class="shell">
+          <div class="section-head">
+            <h2>Method Overview</h2>
+            <p class="section-copy">AbdomenNet separates self-supervised representation learning from multi-task fine-tuning so the public release can be used as a code and model reference without exposing private clinical data.</p>
+          </div>
+          <div class="method-grid">
+            <article class="step">
+              <span class="step-number">01</span>
+              <h3>NCCT input &amp; windowing</h3>
+              <p>Volumes are normalized with a soft-tissue window (WL 40 / WW 350, &asymp; [-135, 215] HU) before slice-wise augmentation and normalization.</p>
+            </article>
+            <article class="step">
+              <span class="step-number">02</span>
+              <h3>Self-supervised pretraining</h3>
+              <p>A DINOv2-style ViT backbone is pretrained on 103,989 NCCT examinations to learn general abdominal CT representations.</p>
+            </article>
+            <article class="step">
+              <span class="step-number">03</span>
+              <h3>2.5D fine-tuning</h3>
+              <p>A Transformer decoder aggregates per-slice CLS tokens across full volumes (up to 300 slices) for multi-label, multi-task classification, fine-tuned on 5,816 annotated cases.</p>
+            </article>
+            <article class="step">
+              <span class="step-number">04</span>
+              <h3>Multi-condition triage output</h3>
+              <p>The model reports 11 acute abdominal conditions plus three risk-stratification subtasks to support radiologist-in-the-loop prioritization.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="preprocessing" class="band">
+        <div class="shell preprocess">
+          <div>
+            <h2>Soft-tissue window preprocessing</h2>
+            <p class="section-copy">The public code path assumes raw CT volumes are supplied as de-identified <code>.npy</code> or <code>.nii.gz</code> files. The key public convention is the soft-tissue window normalization applied before tensor conversion, used consistently across pretraining and fine-tuning.</p>
+          </div>
+          <div>
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <th>Window level</th>
+                  <td><code>40</code></td>
+                </tr>
+                <tr>
+                  <th>Window width</th>
+                  <td><code>350</code></td>
+                </tr>
+                <tr>
+                  <th>Mapping</th>
+                  <td><code>clip((HU - (WL - WW / 2)) / WW, 0, 1)</code></td>
+                </tr>
+                <tr>
+                  <th>Approx. HU range</th>
+                  <td><code>[-135, 215]</code></td>
+                </tr>
+                <tr>
+                  <th>Backbone checkpoint</th>
+                  <td><code>finetune/checkpoints/backbone.pth</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="release">
+        <div class="shell">
+          <div class="section-head">
+            <h2>Public Release Boundary</h2>
+            <p class="section-copy">The repository is code-first. The self-supervised backbone checkpoint is distributed through Hugging Face, and patient-level clinical data stays outside public documentation.</p>
+          </div>
+          <div class="release-grid">
+            <div class="release-list">
+              <h3>Included</h3>
+              <ul>
+                <li>Pretraining code (DINOv2-based ViT backbone) in <code>pretrain/</code>.</li>
+                <li>Fine-tuning &amp; evaluation code (2.5D Transformer decoder) in <code>finetune/</code>.</li>
+                <li>Statistical-analysis utilities matching the paper protocol in <code>statistics/</code>.</li>
+                <li>Self-supervised backbone checkpoint on Hugging Face.</li>
+                <li>This GitHub Pages project page.</li>
+              </ul>
+            </div>
+            <div class="release-list">
+              <h3>Not included</h3>
+              <ul>
+                <li>Training, validation, or test datasets.</li>
+                <li>Patient-level clinical annotations or case metadata.</li>
+                <li>Task-specific fine-tuned classification checkpoints (backbone-only release).</li>
+                <li>Internal manuscript-revision analysis materials.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="band">
+        <div class="shell">
+          <div class="section-head">
+            <h2>Key Results</h2>
+            <p class="section-copy">Headline figures from external validation, the multi-reader multi-case crossover study, and the retrospective workflow reconstruction reported in the paper.</p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-value">0.919</span>
+              <span class="stat-label">Macro-avg AUROC, 5 emergent conditions (external validation)</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">0.812&rarr;0.924</span>
+              <span class="stat-label">Radiologists' mean AUROC, unaided &rarr; AI-assisted</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">&minus;52.5s</span>
+              <span class="stat-label">Median reading time reduction per case with AI assistance</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">&minus;37min</span>
+              <span class="stat-label">Median report turnaround reduction (workflow reconstruction)</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">103,989</span>
+              <span class="stat-label">NCCT examinations used for self-supervised pretraining</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">5,816</span>
+              <span class="stat-label">Annotated cases for fine-tuning across 11 conditions</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">2,528</span>
+              <span class="stat-label">Patients across 3 independent external cohorts</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">11 + 3</span>
+              <span class="stat-label">Diagnostic conditions plus risk-stratification subtasks</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="citation">
+        <div class="shell citation">
+          <div>
+            <h2>Citation</h2>
+            <pre><code>@article{abdomennet2026,
+  title = {A foundation model for acute abdomen diagnosis stratification and triage on noncontrast computed tomography},
+  author = {Zhu, Chao and Zhang, Ruipeng and Song, Xinyu and Shang, Kai and Lu, Yu and Wu, Wenjuan and Ma, Jian and Tang, Yixiao and Cao, Zhongzheng and Shen, Li and Wei, Jianyong and Dai, Lisong and Wang, Ping and Wang, Dan and Wei, Xiaoer and Lu, Qing and Zhang, Lei and Wang, Tianle and Li, Yuehua},
+  journal = {Nature Communications},
+  year = {2026},
+  doi = {10.1038/s41467-026-76634-w}
+}</code></pre>
+          </div>
+          <aside class="doi-panel">
+            <h3>Publication</h3>
+            <p>Published in <em>Nature Communications</em> on 12 August 2026. Open access under CC BY-NC-ND 4.0.</p>
+            <p>Use the DOI link for the canonical journal record.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell">AbdomenNet is released for non-commercial research use under the Apache License 2.0 (code) and CC BY-NC-ND 4.0 (paper). It is not a standalone clinical diagnostic device and has not received regulatory clearance.</div>
+    </footer>
+  </body>
+</html>

@@ -1,10 +1,18 @@
 # A foundation model for acute abdomen diagnosis stratification and triage on noncontrast computed tomography
 
+[![Project Page](https://img.shields.io/badge/Project%20Page-live-0f766e.svg)](https://frankzhangrp.github.io/Acute_abdomen/)
+[![DOI](https://img.shields.io/badge/DOI-10.1038%2Fs41467--026--76634--w-blue.svg)](https://doi.org/10.1038/s41467-026-76634-w)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-green.svg)](./LICENSE)
 [![Python 3.10](https://img.shields.io/badge/Python-3.10-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](https://pytorch.org/)
 
-This is the official repository for the paper “A foundation model for acute abdomen diagnosis stratification and triage on noncontrast computed tomography.”
+This is the official repository for the paper “A foundation model for acute abdomen diagnosis stratification and triage on noncontrast computed tomography,” published in *Nature Communications* (12 August 2026).
+
+## News
+
+- Published in *Nature Communications* on 12 August 2026. DOI: [10.1038/s41467-026-76634-w](https://doi.org/10.1038/s41467-026-76634-w).
+- The self-supervised AbdomenNet backbone checkpoint is released on Hugging Face: https://huggingface.co/frankzhang/AbdomenNet.
+- A GitHub Pages project page is available under `docs/` for the paper summary, method overview, and release links: https://frankzhangrp.github.io/Acute_abdomen/.
 
 The repo contains:
 
@@ -239,6 +247,18 @@ The pre-training code in `pretrain/` builds on the open-source
 Research/FAIR. DINOv2 code and model weights are released under the Apache
 License 2.0, and the redistributed DINOv2-derived source files retain the
 original Meta copyright and Apache-2.0 license notices.
+
+## Citation
+
+```
+@article{abdomennet2026,
+  title = {A foundation model for acute abdomen diagnosis stratification and triage on noncontrast computed tomography},
+  author = {Zhu, Chao and Zhang, Ruipeng and Song, Xinyu and Shang, Kai and Lu, Yu and Wu, Wenjuan and Ma, Jian and Tang, Yixiao and Cao, Zhongzheng and Shen, Li and Wei, Jianyong and Dai, Lisong and Wang, Ping and Wang, Dan and Wei, Xiaoer and Lu, Qing and Zhang, Lei and Wang, Tianle and Li, Yuehua},
+  journal = {Nature Communications},
+  year = {2026},
+  doi = {10.1038/s41467-026-76634-w}
+}
+```
 
 ## License
 
