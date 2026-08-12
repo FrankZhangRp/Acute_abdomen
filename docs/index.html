@@ -241,17 +241,48 @@
 
       .hero-figure {
         margin: 0;
-        padding: 20px;
+        padding: 12px;
         border: 1px solid var(--line);
         border-radius: 8px;
         background: white;
         box-shadow: var(--shadow);
       }
 
-      .hero-figure svg {
+      .hero-figure svg,
+      .hero-figure img {
         display: block;
         width: 100%;
         height: auto;
+        border-radius: 6px;
+      }
+
+      .image-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .paper-image {
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+        overflow: hidden;
+      }
+
+      .paper-image img {
+        display: block;
+        width: 100%;
+      }
+
+      .paper-image figcaption {
+        padding: 14px 16px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .paper-image.wide {
+        grid-column: 1 / -1;
       }
 
       .figure-caption {
@@ -505,6 +536,7 @@
         .method-grid,
         .release-grid,
         .stats-grid,
+        .image-grid,
         .meta-row {
           grid-template-columns: 1fr;
         }
@@ -595,45 +627,8 @@
             </div>
           </div>
           <figure class="hero-figure">
-            <svg viewBox="0 0 520 360" role="img" aria-labelledby="pipeline-title pipeline-desc">
-              <title id="pipeline-title">AbdomenNet pipeline overview</title>
-              <desc id="pipeline-desc">Non-contrast CT input flows through self-supervised pretraining, a 2.5D fine-tuning decoder, and out to eleven diagnostic conditions and three risk-stratification tasks for radiologist-in-the-loop triage.</desc>
-              <defs>
-                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"></path>
-                </marker>
-              </defs>
-              <rect x="20" y="24" width="140" height="64" rx="8" fill="#f5f8f7" stroke="#dce4e4"></rect>
-              <text x="90" y="50" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#182022">Non-contrast CT</text>
-              <text x="90" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5b676b">Soft-tissue window</text>
-
-              <line x1="160" y1="56" x2="196" y2="56" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)"></line>
-
-              <rect x="196" y="24" width="140" height="64" rx="8" fill="#f5f8f7" stroke="#dce4e4"></rect>
-              <text x="266" y="50" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#182022">Self-supervised</text>
-              <text x="266" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5b676b">DINOv2-style ViT backbone</text>
-
-              <line x1="336" y1="56" x2="372" y2="56" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)"></line>
-
-              <rect x="372" y="24" width="128" height="64" rx="8" fill="#f5f8f7" stroke="#dce4e4"></rect>
-              <text x="436" y="50" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#182022">2.5D fine-tune</text>
-              <text x="436" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5b676b">Transformer decoder</text>
-
-              <line x1="436" y1="88" x2="436" y2="122" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)"></line>
-              <line x1="266" y1="88" x2="266" y2="122" stroke="#dce4e4" stroke-width="1.5" stroke-dasharray="3 3"></line>
-              <line x1="266" y1="122" x2="436" y2="122" stroke="#dce4e4" stroke-width="1.5" stroke-dasharray="3 3"></line>
-
-              <rect x="20" y="140" width="480" height="86" rx="8" fill="#fff4df" stroke="#e9d2a5"></rect>
-              <text x="260" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#182022">11 acute abdominal conditions</text>
-              <text x="260" y="184" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#5b676b">appendicitis · cholecystitis · pancreatitis · bowel obstruction · perforation ...</text>
-              <text x="260" y="206" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#182022">+ 3 risk-stratification subtasks</text>
-
-              <line x1="260" y1="226" x2="260" y2="260" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow)"></line>
-
-              <rect x="60" y="260" width="400" height="76" rx="8" fill="#f5f8f7" stroke="#dce4e4"></rect>
-              <text x="260" y="290" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#182022">Radiologist-in-the-loop triage</text>
-              <text x="260" y="310" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5b676b">Faster reads · earlier flagging of emergent cases</text>
-            </svg>
+            <img src="assets/images/abdomennet-fig2-overview.png" alt="Figure 2. Overview of AbdomenNet: emergency triage motivation, the 11 acute abdominal conditions across anatomy, the internal and external cohorts, and the self-supervised pretraining plus 2.5D fine-tuning architecture.">
+            <figcaption class="figure-caption">Figure 2. Study motivation, disease taxonomy and cohorts, and the AbdomenNet pretraining/fine-tuning architecture.</figcaption>
           </figure>
         </div>
       </section>
@@ -773,6 +768,33 @@
               <span class="stat-value">11 + 3</span>
               <span class="stat-label">Diagnostic conditions plus risk-stratification subtasks</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="figures">
+        <div class="shell">
+          <div class="section-head">
+            <h2>Selected Figures</h2>
+            <p class="section-copy">Cohort construction, external-validation performance with Grad-CAM examples, the multi-reader multi-case crossover study, and the retrospective workflow simulation, reproduced from the published article.</p>
+          </div>
+          <div class="image-grid">
+            <figure class="paper-image wide">
+              <img src="assets/images/abdomennet-fig1-cohort-flow.png" alt="Figure 1. Patient flow diagram for the internal training/validation/testing cohort and the three external validation cohorts.">
+              <figcaption>Figure 1. Cohort construction: internal dataset (training/validation/testing splits) and three independent external validation cohorts.</figcaption>
+            </figure>
+            <figure class="paper-image wide">
+              <img src="assets/images/abdomennet-fig3-performance.png" alt="Figure 3. AbdomenNet performance versus baseline models across internal and external cohorts, subtask AUROC for high-risk findings, and Grad-CAM localization examples on non-contrast CT.">
+              <figcaption>Figure 3. Diagnostic performance vs. baselines across cohorts, high-risk subtask AUROC, and Grad-CAM localization on non-contrast CT.</figcaption>
+            </figure>
+            <figure class="paper-image">
+              <img src="assets/images/abdomennet-fig4-reader-study.png" alt="Figure 4. Multi-reader multi-case crossover study design, odds ratios of AI assistance by condition, reading time, AUROC, and sensitivity for senior and junior radiologists.">
+              <figcaption>Figure 4. Reader study: crossover design and AI-assistance effect on odds ratio, reading time, AUROC, and sensitivity.</figcaption>
+            </figure>
+            <figure class="paper-image">
+              <img src="assets/images/abdomennet-fig5-workflow.png" alt="Figure 5. Retrospective workflow simulation comparing first-come-first-served versus AI-prioritized triage on report turnaround time.">
+              <figcaption>Figure 5. Workflow simulation: AI-prioritized triage vs. first-come-first-served on report turnaround time.</figcaption>
+            </figure>
           </div>
         </div>
       </section>
